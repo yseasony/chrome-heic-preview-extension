@@ -31,7 +31,7 @@ Do not include:
 
 1. Zip the extension contents from the repository root.
 2. Upload the zip in the Chrome Web Store Developer Dashboard.
-3. Fill the listing using [STORE_LISTING.md](./STORE_LISTING.md).
+3. Fill the store listing with your final title, summary, description, screenshots, and category.
 4. Fill the Privacy practices section using [PRIVACY_POLICY.md](./PRIVACY_POLICY.md).
 5. Review the permission explanations carefully before submitting.
 

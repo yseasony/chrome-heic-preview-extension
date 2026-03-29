@@ -18,11 +18,23 @@
 
 ### Summary
 
-可直接使用 [STORE_LISTING.md](./STORE_LISTING.md) 里的 `Summary (EN)` 或 `Summary (ZH-CN)`。
+英文可用：
+
+`Preview HEIC and HEIF photos directly inside authorized websites in Chrome.`
+
+中文可用：
+
+`在 Chrome 中为已授权网站实时预览 HEIC 和 HEIF 图片。`
 
 ### Description
 
-可直接使用 [STORE_LISTING.md](./STORE_LISTING.md) 里的 `Description (EN)` 或 `Description (ZH-CN)`。
+英文建议：
+
+`HEIC Live Preview lets Chrome display remote HEIC and HEIF images inside web pages after you enable the extension for a site. It supports site-by-site permissions, configurable output format, configurable preview quality, and local caching for faster repeat previews.`
+
+中文建议：
+
+`HEIC Live Preview 可以让 Chrome 在网页中直接显示远程 HEIC 和 HEIF 图片。你只需要为当前站点启用一次权限，扩展就会在页面内识别图片并生成可查看的预览。支持按站点授权、输出格式选择、质量档位选择以及本地缓存。`
 
 ### Category
 
@@ -89,7 +101,6 @@
 直接对照：
 
 - [PUBLISHING.md](./PUBLISHING.md)
-- [REVIEW_CHECKLIST.md](./REVIEW_CHECKLIST.md)
 
 重点确认：
 
@@ -98,4 +109,3 @@
 - 截图和最终 UI 一致
 - 当前 zip 是最新打包结果
 - 版本号已更新
-

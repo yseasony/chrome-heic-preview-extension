@@ -1,53 +1,58 @@
 # HEIC Live Preview
 
-Chrome extension MVP skeleton for previewing remote `HEIC` and `HEIF` images directly inside web pages.
+`HEIC Live Preview` is a Chrome extension that previews remote `HEIC` and `HEIF` images directly inside web pages.
 
-## What is implemented
+It is built for sites that serve Apple-originated photo files in HEIC format but do not provide browser-friendly previews.
 
-- MV3 extension manifest
-- Site-by-site runtime permission grant from the extension popup
-- Dynamic content script registration after a site is granted
-- Background fetch pipeline for remote image bytes
-- Persistent decoded-preview cache stored in the extension service worker cache
-- Content script that watches `img` elements and swaps matching HEIC URLs in-place
-- Dedicated decoder worker entrypoint wired for `libheif-js`
-- Basic loading and error states
-- Popup that shows whether the current site is enabled
-- Popup counters for current-page candidates, in-flight decodes, successful replacements, and errors
-- Popup toggle for development debug logs
+## Features
 
-## Bundled decoder
+- Preview remote `HEIC` and `HEIF` images inside normal web pages
+- Enable access per site instead of requesting blanket access up front
+- Choose preview output format: `JPEG`, `WebP`, or `PNG`
+- Choose preview quality: `high`, `medium`, or `low`
+- Replace regular image elements in place
+- Preview HEIC attachment links on hover
+- Preview HEIC background images
+- Cache generated previews locally for faster repeat viewing
 
-This repository already vendors the browser wasm bundle from `libheif-js`:
+## How It Works
 
-- `vendor/libheif/libheif-bundle.js`
-- `vendor/libheif/LICENSE.libheif-js.txt`
+The extension detects HEIC and HEIF images on sites you explicitly authorize, fetches the original image through the extension background context, decodes it locally with `libheif-js`, and replaces the page image with a browser-displayable preview.
 
-The decoder worker loads that bundle directly at runtime.
+No developer-controlled server is used for image conversion.
 
-Upstream project:
-
-- https://github.com/catdad-experiments/libheif-js
-
-## Load the extension
+## Install For Development
 
 1. Open `chrome://extensions`
-2. Enable `Developer mode`
+2. Turn on `Developer mode`
 3. Click `Load unpacked`
-4. Select this repository
-5. Open a target site and click the extension icon
-6. In the popup, click `启用此站点预览`
+4. Select this repository folder
+5. Open a supported site
+6. Click the extension icon and enable the current site
 
-## Scope of this MVP
+## Repository Layout
 
-- Supports remote `img` URLs that end with `.heic` or `.heif`
-- Supports images without a HEIC file suffix when the browser response headers expose `Content-Type: image/heic` or the image has already failed to decode and the extension retries it
-- Fetches through the extension background context so cross-origin image URLs can be requested
-- Replaces the original image with a generated PNG blob URL after decode
-- Supports HEIC attachment-link hover preview
-- Supports `background-image: url(...heic)` preview replacement when the final computed style resolves to a HEIC URL
-- Includes a pinned `libheif-js@1.19.8` browser bundle
+- [manifest.json](./manifest.json): extension manifest
+- [src/content.js](./src/content.js): in-page detection and replacement logic
+- [src/service_worker.js](./src/service_worker.js): network fetch, decode pipeline, cache, and site registration
+- [src/popup/popup.html](./src/popup/popup.html): popup UI
+- [vendor/libheif/libheif-bundle.js](./vendor/libheif/libheif-bundle.js): vendored decoder bundle
 
-## Not implemented yet
+## Privacy
 
-- Additional performance tuning for very large pages with many background-image elements
+The extension only runs on sites the user enables.  
+Settings and preview cache are stored locally in the browser.
+
+See [PRIVACY_POLICY.md](./PRIVACY_POLICY.md).
+
+## Current Status
+
+This project is ready for Chrome Web Store packaging, but before public release you should still:
+
+- publish the privacy policy at a public URL
+- capture real store screenshots
+- verify behavior on the real HEIC-heavy sites you care about
+
+## License Notes
+
+This repository vendors `libheif-js`. See [vendor/libheif/LICENSE.libheif-js.txt](./vendor/libheif/LICENSE.libheif-js.txt).

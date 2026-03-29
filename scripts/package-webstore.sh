@@ -17,10 +17,8 @@ zip -r "$OUTPUT_FILE" \
   vendor \
   README.md \
   PRIVACY_POLICY.md \
-  STORE_LISTING.md \
   WEBSTORE_PRIVACY_ANSWERS.md \
   WEBSTORE_SUBMISSION_GUIDE_ZH.md \
-  REVIEW_CHECKLIST.md \
   PUBLISHING.md \
   -x '*.DS_Store' \
   -x 'assets/store/*'
