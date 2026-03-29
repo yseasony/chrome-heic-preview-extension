@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>HEIC Live Preview Manual Test Page</title>
+    <link rel="stylesheet" href="manual-test.css">
+  </head>
+  <body>
+    <main class="page">
+      <header class="hero">
+        <p class="eyebrow">Manual Regression Fixture</p>
+        <h1>HEIC Live Preview Test Page</h1>
+        <p>
+          这个页面覆盖四类场景：普通 <code>img</code>、附件链接悬浮预览、
+          内联背景图、样式表背景图。
+        </p>
+      </header>
+
+      <section class="grid">
+        <article class="card">
+          <h2>IMG Preview</h2>
+          <p>如果扩展正常，这张图片应该被替换成可见预览，而不是裂图。</p>
+          <img
+            src="https://raw.githubusercontent.com/dsoprea/heic-exif-samples/master/image1.heic"
+            alt="HEIC sample image"
+          >
+        </article>
+
+        <article class="card">
+          <h2>Attachment Hover</h2>
+          <p>把鼠标移到下面链接上，应出现悬浮预览卡片。</p>
+          <a
+            href="https://raw.githubusercontent.com/dsoprea/heic-exif-samples/master/image2.heic"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Hover this HEIC attachment
+          </a>
+        </article>
+
+        <article class="card">
+          <h2>Inline Background</h2>
+          <p>这个区块的内联背景图应被替换成预览结果。</p>
+          <div
+            class="preview-box"
+            style="background-image: url('https://raw.githubusercontent.com/dsoprea/heic-exif-samples/master/image3.heic');"
+          ></div>
+        </article>
+
+        <article class="card">
+          <h2>Computed Background</h2>
+          <p>这个区块的背景图来自样式表，用来验证计算后样式路径。</p>
+          <div class="preview-box preview-box-computed"></div>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>

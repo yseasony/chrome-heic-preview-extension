@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>HEIC Live Preview</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="popup">
+      <p class="eyebrow">HEIC Live Preview</p>
+      <h1 class="title">站点状态</h1>
+      <p id="host" class="host">正在读取标签页…</p>
+      <p id="status" class="status" data-tone="muted">请稍候</p>
+      <section id="metrics" class="metrics" hidden>
+        <article class="metric">
+          <span class="metric-label">候选</span>
+          <strong id="metricCandidates" class="metric-value">0</strong>
+        </article>
+        <article class="metric">
+          <span class="metric-label">解码中</span>
+          <strong id="metricDecoding" class="metric-value">0</strong>
+        </article>
+        <article class="metric">
+          <span class="metric-label">已替换</span>
+          <strong id="metricDecoded" class="metric-value">0</strong>
+        </article>
+        <article class="metric">
+          <span class="metric-label">异常</span>
+          <strong id="metricErrors" class="metric-value">0</strong>
+        </article>
+      </section>
+      <div class="actions">
+        <button id="enableButton" class="button button-primary" type="button" hidden>
+          启用站点预览
+        </button>
+        <button id="disableButton" class="button button-secondary" type="button" hidden>
+          停用站点预览
+        </button>
+      </div>
+      <section class="settings">
+        <div class="settings-header">
+          <h2 class="settings-title">转换设置</h2>
+          <p class="settings-copy">修改后刷新页面生效。</p>
+        </div>
+        <div class="settings-grid">
+          <label class="field">
+            <span class="field-label">输出格式</span>
+            <select id="formatSelect" class="field-control">
+              <option value="jpeg">JPEG</option>
+              <option value="webp">WebP</option>
+              <option value="png">PNG</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="field-label">缩略图质量</span>
+            <select id="qualitySelect" class="field-control">
+              <option value="high">高</option>
+              <option value="medium">中</option>
+              <option value="low">低</option>
+            </select>
+          </label>
+        </div>
+      </section>
+      <label class="toggle">
+        <input id="debugToggle" type="checkbox">
+        <span>开发调试日志</span>
+      </label>
+      <p id="hint" class="hint">
+        首次在站点上启用后，后续访问会自动注入预览逻辑。
+      </p>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>
