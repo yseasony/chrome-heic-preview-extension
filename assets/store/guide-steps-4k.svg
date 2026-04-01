@@ -1,0 +1,88 @@
+<svg width="3840" height="3840" viewBox="0 0 3840 3840" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="3840" height="3840" fill="#F5F0E6"/>
+  <g transform="translate(0 840)">
+    <rect width="3840" height="2160" fill="#F5F0E6"/>
+    <text x="240" y="200" fill="#1E1E1E" font-family="Arial, sans-serif" font-size="110" font-weight="700">HEIC Live Preview</text>
+    <text x="240" y="292" fill="#6A6154" font-family="Arial, sans-serif" font-size="50">打开扩展、授权当前站点，然后开始预览 HEIC 图片</text>
+
+    <circle cx="320" cy="472" r="56" fill="#1F6D56"/>
+    <text x="303" y="491" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="62" font-weight="700">1</text>
+    <text x="412" y="491" fill="#272727" font-family="Arial, sans-serif" font-size="60" font-weight="700">启用站点预览</text>
+
+    <circle cx="1500" cy="472" r="56" fill="#1F6D56"/>
+    <text x="1483" y="491" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="62" font-weight="700">2</text>
+    <text x="1592" y="491" fill="#272727" font-family="Arial, sans-serif" font-size="60" font-weight="700">允许站点权限</text>
+
+    <circle cx="2740" cy="472" r="56" fill="#1F6D56"/>
+    <text x="2723" y="491" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="62" font-weight="700">3</text>
+    <text x="2832" y="491" fill="#272727" font-family="Arial, sans-serif" font-size="60" font-weight="700">开始预览 HEIC</text>
+
+    <rect x="240" y="620" width="920" height="1240" rx="68" fill="#EDE4CF"/>
+    <rect x="302" y="700" width="258" height="36" rx="18" fill="#262626"/>
+    <rect x="302" y="786" width="388" height="28" rx="14" fill="#756D61"/>
+    <text x="302" y="904" fill="#2D2D2D" font-family="Arial, sans-serif" font-size="58">192.168.61.137:8787</text>
+    <rect x="302" y="950" width="796" height="134" rx="48" fill="#FFF9EF" stroke="#E4D7C3" stroke-width="6"/>
+    <text x="360" y="1036" fill="#214C42" font-family="Arial, sans-serif" font-size="54">未启用，点击下方授权</text>
+    <rect x="302" y="1130" width="170" height="220" rx="42" fill="#FFFDF8" stroke="#E4D7C3" stroke-width="6"/>
+    <rect x="498" y="1130" width="170" height="220" rx="42" fill="#FFFDF8" stroke="#E4D7C3" stroke-width="6"/>
+    <rect x="694" y="1130" width="170" height="220" rx="42" fill="#FFFDF8" stroke="#E4D7C3" stroke-width="6"/>
+    <rect x="890" y="1130" width="170" height="220" rx="42" fill="#FFFDF8" stroke="#E4D7C3" stroke-width="6"/>
+    <text x="348" y="1220" fill="#756D61" font-family="Arial, sans-serif" font-size="30">候选</text>
+    <text x="532" y="1220" fill="#756D61" font-family="Arial, sans-serif" font-size="30">解码中</text>
+    <text x="736" y="1220" fill="#756D61" font-family="Arial, sans-serif" font-size="30">已替换</text>
+    <text x="944" y="1220" fill="#756D61" font-family="Arial, sans-serif" font-size="30">异常</text>
+    <text x="374" y="1310" fill="#1E1E1E" font-family="Arial, sans-serif" font-size="84" font-weight="700">0</text>
+    <text x="570" y="1310" fill="#1E1E1E" font-family="Arial, sans-serif" font-size="84" font-weight="700">0</text>
+    <text x="766" y="1310" fill="#1E1E1E" font-family="Arial, sans-serif" font-size="84" font-weight="700">0</text>
+    <text x="962" y="1310" fill="#1E1E1E" font-family="Arial, sans-serif" font-size="84" font-weight="700">0</text>
+    <rect x="302" y="1408" width="796" height="150" rx="75" fill="#1F6D56"/>
+    <text x="556" y="1503" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="64" font-weight="700">启用站点预览</text>
+    <rect x="302" y="1612" width="796" height="170" rx="48" fill="#FFF9EF" stroke="#E4D7C3" stroke-width="6"/>
+    <text x="360" y="1702" fill="#272727" font-family="Arial, sans-serif" font-size="50" font-weight="700">转换设置</text>
+    <text x="360" y="1764" fill="#6E665B" font-family="Arial, sans-serif" font-size="38">JPEG / 中</text>
+
+    <rect x="1320" y="760" width="980" height="960" rx="88" fill="#FFFFFF" stroke="#E0D6C8" stroke-width="6"/>
+    <rect x="1402" y="846" width="108" height="108" rx="28" fill="#EFE6D5"/>
+    <rect x="1420" y="866" width="72" height="68" rx="14" fill="#2E8A6A"/>
+    <circle cx="1466" cy="892" r="10" fill="#E5C56F"/>
+    <path d="M1428 920L1450 896L1466 912L1480 898L1488 920V928H1428V920Z" fill="#D7F1E5"/>
+    <text x="1548" y="902" fill="#202020" font-family="Arial, sans-serif" font-size="50" font-weight="700">“HEIC Live Preview”</text>
+    <text x="1548" y="970" fill="#202020" font-family="Arial, sans-serif" font-size="50" font-weight="700">请求获得更多权限。</text>
+    <text x="1410" y="1160" fill="#2B2B2B" font-family="Arial, sans-serif" font-size="60" font-weight="700">该扩展程序想要：</text>
+    <text x="1410" y="1300" fill="#4D4942" font-family="Arial, sans-serif" font-size="54">读取和更改您在</text>
+    <text x="1410" y="1384" fill="#4D4942" font-family="Arial, sans-serif" font-size="54">192.168.61.137 上的数据</text>
+    <rect x="1710" y="1510" width="232" height="118" rx="59" fill="#D8E6FF"/>
+    <rect x="1988" y="1510" width="232" height="118" rx="59" fill="#D8E6FF"/>
+    <text x="1788" y="1586" fill="#1E1E1E" font-family="Arial, sans-serif" font-size="52" font-weight="700">拒绝</text>
+    <text x="2068" y="1586" fill="#1E1E1E" font-family="Arial, sans-serif" font-size="52" font-weight="700">允许</text>
+
+    <rect x="2520" y="620" width="920" height="1240" rx="68" fill="#EDE4CF"/>
+    <rect x="2582" y="700" width="258" height="36" rx="18" fill="#262626"/>
+    <rect x="2582" y="786" width="388" height="28" rx="14" fill="#756D61"/>
+    <text x="2582" y="904" fill="#2D2D2D" font-family="Arial, sans-serif" font-size="58">192.168.61.137:8787</text>
+    <rect x="2582" y="950" width="796" height="134" rx="48" fill="#FFF9EF" stroke="#E4D7C3" stroke-width="6"/>
+    <text x="2640" y="1036" fill="#214C42" font-family="Arial, sans-serif" font-size="54">已启用 HEIC 预览</text>
+    <rect x="2582" y="1130" width="170" height="220" rx="42" fill="#FFFDF8" stroke="#E4D7C3" stroke-width="6"/>
+    <rect x="2778" y="1130" width="170" height="220" rx="42" fill="#FFFDF8" stroke="#E4D7C3" stroke-width="6"/>
+    <rect x="2974" y="1130" width="170" height="220" rx="42" fill="#FFFDF8" stroke="#E4D7C3" stroke-width="6"/>
+    <rect x="3170" y="1130" width="170" height="220" rx="42" fill="#FFFDF8" stroke="#E4D7C3" stroke-width="6"/>
+    <text x="2628" y="1220" fill="#756D61" font-family="Arial, sans-serif" font-size="30">候选</text>
+    <text x="2812" y="1220" fill="#756D61" font-family="Arial, sans-serif" font-size="30">解码中</text>
+    <text x="3016" y="1220" fill="#756D61" font-family="Arial, sans-serif" font-size="30">已替换</text>
+    <text x="3224" y="1220" fill="#756D61" font-family="Arial, sans-serif" font-size="30">异常</text>
+    <text x="2654" y="1310" fill="#1E1E1E" font-family="Arial, sans-serif" font-size="84" font-weight="700">0</text>
+    <text x="2850" y="1310" fill="#1E1E1E" font-family="Arial, sans-serif" font-size="84" font-weight="700">0</text>
+    <text x="3046" y="1310" fill="#1E1E1E" font-family="Arial, sans-serif" font-size="84" font-weight="700">0</text>
+    <text x="3242" y="1310" fill="#1E1E1E" font-family="Arial, sans-serif" font-size="84" font-weight="700">0</text>
+    <rect x="2582" y="1408" width="796" height="150" rx="75" fill="#E8E0D2"/>
+    <text x="2822" y="1503" fill="#4A453F" font-family="Arial, sans-serif" font-size="64" font-weight="700">停用站点预览</text>
+    <rect x="2582" y="1612" width="796" height="170" rx="48" fill="#FFF9EF" stroke="#E4D7C3" stroke-width="6"/>
+    <text x="2640" y="1702" fill="#272727" font-family="Arial, sans-serif" font-size="50" font-weight="700">转换设置</text>
+    <text x="2640" y="1764" fill="#6E665B" font-family="Arial, sans-serif" font-size="38">JPEG / 中</text>
+
+    <path d="M1186 1260H1274" stroke="#1F6D56" stroke-width="18" stroke-linecap="round"/>
+    <path d="M1242 1218L1292 1260L1242 1302" stroke="#1F6D56" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M2326 1260H2414" stroke="#1F6D56" stroke-width="18" stroke-linecap="round"/>
+    <path d="M2382 1218L2432 1260L2382 1302" stroke="#1F6D56" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
