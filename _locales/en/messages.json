@@ -1,0 +1,210 @@
+{
+  "extensionName": {
+    "message": "HEIC Live Preview",
+    "description": "Extension name."
+  },
+  "extensionDescription": {
+    "message": "Preview remote HEIC and HEIF images directly inside web pages.",
+    "description": "Extension description shown in the manifest and store."
+  },
+  "actionTitle": {
+    "message": "HEIC Live Preview",
+    "description": "Toolbar action tooltip."
+  },
+  "popupTitle": {
+    "message": "Site Status",
+    "description": "Popup main title."
+  },
+  "popupHostLoading": {
+    "message": "Reading current tab...",
+    "description": "Placeholder while loading the active tab."
+  },
+  "popupStatusPleaseWait": {
+    "message": "Please wait",
+    "description": "Initial popup status text."
+  },
+  "popupMetricCandidates": {
+    "message": "Candidates",
+    "description": "Metric label for detected HEIC candidates."
+  },
+  "popupMetricDecoding": {
+    "message": "Decoding",
+    "description": "Metric label for currently decoding images."
+  },
+  "popupMetricDecoded": {
+    "message": "Replaced",
+    "description": "Metric label for successfully replaced images."
+  },
+  "popupMetricErrors": {
+    "message": "Errors",
+    "description": "Metric label for preview failures."
+  },
+  "popupEnableSitePreview": {
+    "message": "Enable Site Preview",
+    "description": "Button text to enable preview on the current site."
+  },
+  "popupDisableSitePreview": {
+    "message": "Disable Site Preview",
+    "description": "Button text to disable preview on the current site."
+  },
+  "popupSettingsTitle": {
+    "message": "Conversion Settings",
+    "description": "Settings section title."
+  },
+  "popupSettingsCopy": {
+    "message": "Refresh the page after changing these options.",
+    "description": "Helper text below the settings title."
+  },
+  "popupOutputFormat": {
+    "message": "Output Format",
+    "description": "Label for output format selector."
+  },
+  "popupPreviewQuality": {
+    "message": "Preview Quality",
+    "description": "Label for quality selector."
+  },
+  "popupFormatJpeg": {
+    "message": "JPEG",
+    "description": "JPEG option label."
+  },
+  "popupFormatWebp": {
+    "message": "WebP",
+    "description": "WebP option label."
+  },
+  "popupFormatPng": {
+    "message": "PNG",
+    "description": "PNG option label."
+  },
+  "popupQualityHigh": {
+    "message": "High",
+    "description": "High quality preset label."
+  },
+  "popupQualityMedium": {
+    "message": "Medium",
+    "description": "Medium quality preset label."
+  },
+  "popupQualityLow": {
+    "message": "Low",
+    "description": "Low quality preset label."
+  },
+  "popupDebugLogs": {
+    "message": "Developer Debug Logs",
+    "description": "Label for debug logging toggle."
+  },
+  "popupInitialHint": {
+    "message": "After you enable a site once, future visits will inject preview logic automatically.",
+    "description": "Initial helper hint in the popup."
+  },
+  "popupCurrentSite": {
+    "message": "Current site",
+    "description": "Fallback label when no hostname is available."
+  },
+  "popupLoadingStatus": {
+    "message": "Loading status",
+    "description": "Status line while reading the current tab state."
+  },
+  "popupUnsupportedRegularWebpage": {
+    "message": "Use this extension on a normal web page.",
+    "description": "Hint shown when the current page type is unsupported."
+  },
+  "popupPagePermissionUnsupported": {
+    "message": "This page does not support site authorization",
+    "description": "Status shown when the current page cannot be authorized."
+  },
+  "popupEnabledStatus": {
+    "message": "HEIC preview is enabled",
+    "description": "Status shown after the site has been enabled."
+  },
+  "popupEnabledHint": {
+    "message": "Future visits will inject automatically.",
+    "description": "Hint shown for enabled sites."
+  },
+  "popupDisabledStatus": {
+    "message": "Disabled. Authorize below to enable it.",
+    "description": "Status shown before the site is enabled."
+  },
+  "popupDisabledHint": {
+    "message": "Authorization only applies to the current site.",
+    "description": "Hint shown before the site is enabled."
+  },
+  "errorCurrentPageNotAuthorizable": {
+    "message": "This page does not support site authorization",
+    "description": "Error when the current page cannot be authorized."
+  },
+  "errorCurrentTabMissingAddress": {
+    "message": "The current tab does not have a readable address",
+    "description": "Error when the current tab URL cannot be read."
+  },
+  "errorUnsupportedMessage": {
+    "message": "Unsupported message",
+    "description": "Fallback error for unknown runtime messages."
+  },
+  "errorImageRequestFailed": {
+    "message": "Image request failed with status $STATUS$",
+    "description": "Error when the remote image request fails.",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "404"
+      }
+    }
+  },
+  "errorUnsupportedContentType": {
+    "message": "Unsupported content type: $CONTENT_TYPE$",
+    "description": "Error when the fetched response is not HEIC or HEIF.",
+    "placeholders": {
+      "content_type": {
+        "content": "$1",
+        "example": "image/jpeg"
+      }
+    }
+  },
+  "errorNoHeicImagesFound": {
+    "message": "No HEIC images found in file",
+    "description": "Error when the decoder finds no HEIC images."
+  },
+  "errorHeicPixelDecodeFailed": {
+    "message": "HEIC pixel decode failed",
+    "description": "Error when pixel decode returns no display data."
+  },
+  "errorOffscreenCanvasUnavailable": {
+    "message": "OffscreenCanvas is unavailable in the service worker",
+    "description": "Error when OffscreenCanvas is unsupported."
+  },
+  "errorCanvasContextUnavailable": {
+    "message": "Canvas 2D context is unavailable in the service worker",
+    "description": "Error when a 2D canvas context cannot be created."
+  },
+  "errorCanvasResizeContextUnavailable": {
+    "message": "Canvas 2D context is unavailable for the resize pipeline",
+    "description": "Error when the resize pipeline cannot create a 2D context."
+  },
+  "errorOnlyHttpHttpsPagesSupported": {
+    "message": "HEIC preview only supports HTTP and HTTPS pages",
+    "description": "Error when trying to authorize or disable a non-http(s) page."
+  },
+  "errorPermissionMustBeRequestedFromPopup": {
+    "message": "Request the site permission from the popup first",
+    "description": "Error when the site permission has not been granted yet."
+  },
+  "errorDecodedHeicDimensionsInvalid": {
+    "message": "Decoded HEIC dimensions are invalid",
+    "description": "Error when decoded dimensions are invalid."
+  },
+  "errorLibheifBundleNotLoaded": {
+    "message": "The libheif bundle is not loaded in the service worker",
+    "description": "Error when the vendored decoder bundle is unavailable."
+  },
+  "errorLibheifDecoderMissing": {
+    "message": "The libheif module initialized without HeifDecoder",
+    "description": "Error when the libheif bundle is missing the decoder class."
+  },
+  "errorExpectedArrayBufferPayload": {
+    "message": "Expected an ArrayBuffer payload",
+    "description": "Error when the runtime payload is not binary."
+  },
+  "errorFailedToDecodeHeicImage": {
+    "message": "Failed to decode the HEIC image",
+    "description": "Fallback error when a HEIC preview cannot be created."
+  }
+}

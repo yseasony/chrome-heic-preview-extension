@@ -12,6 +12,7 @@ cd "$ROOT_DIR"
 
 zip -r "$OUTPUT_FILE" \
   manifest.json \
+  _locales \
   assets \
   src \
   vendor \

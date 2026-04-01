@@ -1,0 +1,210 @@
+{
+  "extensionName": {
+    "message": "HEIC Live Preview",
+    "description": "扩展名称。"
+  },
+  "extensionDescription": {
+    "message": "在网页中直接预览远程 HEIC 和 HEIF 图片。",
+    "description": "显示在 manifest 和商店中的扩展描述。"
+  },
+  "actionTitle": {
+    "message": "HEIC Live Preview",
+    "description": "工具栏按钮提示文案。"
+  },
+  "popupTitle": {
+    "message": "站点状态",
+    "description": "popup 主标题。"
+  },
+  "popupHostLoading": {
+    "message": "正在读取标签页…",
+    "description": "读取当前标签页时的占位文案。"
+  },
+  "popupStatusPleaseWait": {
+    "message": "请稍候",
+    "description": "popup 初始状态文案。"
+  },
+  "popupMetricCandidates": {
+    "message": "候选",
+    "description": "检测到的候选图片数量标签。"
+  },
+  "popupMetricDecoding": {
+    "message": "解码中",
+    "description": "正在解码数量标签。"
+  },
+  "popupMetricDecoded": {
+    "message": "已替换",
+    "description": "已成功替换数量标签。"
+  },
+  "popupMetricErrors": {
+    "message": "异常",
+    "description": "失败数量标签。"
+  },
+  "popupEnableSitePreview": {
+    "message": "启用站点预览",
+    "description": "启用当前站点预览的按钮文案。"
+  },
+  "popupDisableSitePreview": {
+    "message": "停用站点预览",
+    "description": "停用当前站点预览的按钮文案。"
+  },
+  "popupSettingsTitle": {
+    "message": "转换设置",
+    "description": "设置区标题。"
+  },
+  "popupSettingsCopy": {
+    "message": "修改后刷新页面生效。",
+    "description": "设置区说明文案。"
+  },
+  "popupOutputFormat": {
+    "message": "输出格式",
+    "description": "输出格式选择器标签。"
+  },
+  "popupPreviewQuality": {
+    "message": "缩略图质量",
+    "description": "质量选择器标签。"
+  },
+  "popupFormatJpeg": {
+    "message": "JPEG",
+    "description": "JPEG 选项标签。"
+  },
+  "popupFormatWebp": {
+    "message": "WebP",
+    "description": "WebP 选项标签。"
+  },
+  "popupFormatPng": {
+    "message": "PNG",
+    "description": "PNG 选项标签。"
+  },
+  "popupQualityHigh": {
+    "message": "高",
+    "description": "高质量档位标签。"
+  },
+  "popupQualityMedium": {
+    "message": "中",
+    "description": "中质量档位标签。"
+  },
+  "popupQualityLow": {
+    "message": "低",
+    "description": "低质量档位标签。"
+  },
+  "popupDebugLogs": {
+    "message": "开发调试日志",
+    "description": "调试日志开关标签。"
+  },
+  "popupInitialHint": {
+    "message": "首次在站点上启用后，后续访问会自动注入预览逻辑。",
+    "description": "popup 初始提示文案。"
+  },
+  "popupCurrentSite": {
+    "message": "当前站点",
+    "description": "没有主机名时的兜底站点名称。"
+  },
+  "popupLoadingStatus": {
+    "message": "正在读取状态",
+    "description": "读取当前状态时的文案。"
+  },
+  "popupUnsupportedRegularWebpage": {
+    "message": "请在普通网页中使用。",
+    "description": "当前页面类型不支持时的提示。"
+  },
+  "popupPagePermissionUnsupported": {
+    "message": "当前页不支持授权",
+    "description": "当前页面无法授权时的状态文案。"
+  },
+  "popupEnabledStatus": {
+    "message": "已启用 HEIC 预览",
+    "description": "站点启用后的状态文案。"
+  },
+  "popupEnabledHint": {
+    "message": "再次访问会自动注入。",
+    "description": "站点启用后的提示文案。"
+  },
+  "popupDisabledStatus": {
+    "message": "未启用，点击下方授权",
+    "description": "站点未启用时的状态文案。"
+  },
+  "popupDisabledHint": {
+    "message": "仅授权当前站点。",
+    "description": "站点未启用时的提示文案。"
+  },
+  "errorCurrentPageNotAuthorizable": {
+    "message": "当前页面不支持站点授权",
+    "description": "当前页面无法授权时的错误文案。"
+  },
+  "errorCurrentTabMissingAddress": {
+    "message": "当前标签页没有可读取的地址",
+    "description": "当前标签页地址不可读时的错误文案。"
+  },
+  "errorUnsupportedMessage": {
+    "message": "不支持的消息类型",
+    "description": "未知 runtime 消息的兜底错误。"
+  },
+  "errorImageRequestFailed": {
+    "message": "图片请求失败，状态码：$STATUS$",
+    "description": "远程图片请求失败时的错误文案。",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "404"
+      }
+    }
+  },
+  "errorUnsupportedContentType": {
+    "message": "不支持的内容类型：$CONTENT_TYPE$",
+    "description": "抓取到的响应不是 HEIC/HEIF 时的错误文案。",
+    "placeholders": {
+      "content_type": {
+        "content": "$1",
+        "example": "image/jpeg"
+      }
+    }
+  },
+  "errorNoHeicImagesFound": {
+    "message": "文件中没有找到 HEIC 图像",
+    "description": "解码器没有找到 HEIC 图像时的错误文案。"
+  },
+  "errorHeicPixelDecodeFailed": {
+    "message": "HEIC 像素解码失败",
+    "description": "像素解码没有返回图像数据时的错误文案。"
+  },
+  "errorOffscreenCanvasUnavailable": {
+    "message": "Service Worker 中无法使用 OffscreenCanvas",
+    "description": "不支持 OffscreenCanvas 时的错误文案。"
+  },
+  "errorCanvasContextUnavailable": {
+    "message": "Service Worker 中无法获取 Canvas 2D 上下文",
+    "description": "无法创建 Canvas 2D 上下文时的错误文案。"
+  },
+  "errorCanvasResizeContextUnavailable": {
+    "message": "缩放流程中无法获取 Canvas 2D 上下文",
+    "description": "缩放流程无法创建 Canvas 2D 上下文时的错误文案。"
+  },
+  "errorOnlyHttpHttpsPagesSupported": {
+    "message": "HEIC 预览仅支持 HTTP 和 HTTPS 页面",
+    "description": "尝试在非 HTTP(S) 页面授权或停用时的错误文案。"
+  },
+  "errorPermissionMustBeRequestedFromPopup": {
+    "message": "请先在弹窗中申请当前站点权限",
+    "description": "未先授予站点权限时的错误文案。"
+  },
+  "errorDecodedHeicDimensionsInvalid": {
+    "message": "解码后的 HEIC 尺寸无效",
+    "description": "解码后的尺寸非法时的错误文案。"
+  },
+  "errorLibheifBundleNotLoaded": {
+    "message": "Service Worker 中未加载 libheif 解码库",
+    "description": "vendored 解码库不可用时的错误文案。"
+  },
+  "errorLibheifDecoderMissing": {
+    "message": "libheif 模块初始化后缺少 HeifDecoder",
+    "description": "libheif 模块缺少解码器类时的错误文案。"
+  },
+  "errorExpectedArrayBufferPayload": {
+    "message": "预期收到 ArrayBuffer 数据",
+    "description": "runtime payload 不是二进制数据时的错误文案。"
+  },
+  "errorFailedToDecodeHeicImage": {
+    "message": "HEIC 图片解码失败",
+    "description": "无法生成 HEIC 预览时的兜底错误文案。"
+  }
+}

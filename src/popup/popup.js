@@ -16,6 +16,8 @@ let currentTab = null;
 let currentStatus = null;
 let statsPollTimer = null;
 
+localizeDocument();
+
 enableButton.addEventListener("click", async () => {
   if (!currentTab?.id || !currentTab.url) {
     return;
@@ -24,7 +26,7 @@ enableButton.addEventListener("click", async () => {
   await runAction(async () => {
     const originPattern = getOriginPattern(currentTab.url);
     if (!originPattern) {
-      throw new Error("当前页面不支持站点授权");
+      throw new Error(getMessage("errorCurrentPageNotAuthorizable"));
     }
 
     const granted = await chrome.permissions.request({
@@ -32,14 +34,14 @@ enableButton.addEventListener("click", async () => {
     });
 
     if (!granted) {
-      currentStatus = await chrome.runtime.sendMessage({
+      currentStatus = await sendRuntimeMessage({
         type: "GET_SITE_STATUS",
         url: currentTab.url,
       });
       return;
     }
 
-    currentStatus = await chrome.runtime.sendMessage({
+    currentStatus = await sendRuntimeMessage({
       type: "ENABLE_SITE",
       tabId: currentTab.id,
       url: currentTab.url,
@@ -53,7 +55,7 @@ disableButton.addEventListener("click", async () => {
   }
 
   await runAction(async () => {
-    currentStatus = await chrome.runtime.sendMessage({
+    currentStatus = await sendRuntimeMessage({
       type: "DISABLE_SITE",
       tabId: currentTab.id,
       url: currentTab.url,
@@ -88,11 +90,11 @@ async function initialize() {
     renderLoadingState(activeTab);
 
     if (!activeTab?.url) {
-      renderUnsupportedState("当前标签页没有可读取的地址");
+      renderUnsupportedState(getMessage("errorCurrentTabMissingAddress"));
       return;
     }
 
-    currentStatus = await chrome.runtime.sendMessage({
+    currentStatus = await sendRuntimeMessage({
       type: "GET_SITE_STATUS",
       url: activeTab.url,
     });
@@ -129,8 +131,8 @@ async function runAction(action) {
 function renderLoadingState(tab) {
   stopStatsPolling();
   renderMetrics(null);
-  hostElement.textContent = getDisplayHost(tab?.url) || "当前站点";
-  setStatus("muted", "正在读取状态");
+  hostElement.textContent = getDisplayHost(tab?.url) || getMessage("popupCurrentSite");
+  setStatus("muted", getMessage("popupLoadingStatus"));
   enableButton.hidden = true;
   disableButton.hidden = true;
 }
@@ -138,25 +140,25 @@ function renderLoadingState(tab) {
 function renderUnsupportedState(message) {
   stopStatsPolling();
   renderMetrics(null);
-  hostElement.textContent = getDisplayHost(currentTab?.url) || "当前站点";
+  hostElement.textContent = getDisplayHost(currentTab?.url) || getMessage("popupCurrentSite");
   setStatus("warning", message);
-  hintElement.textContent = "请在普通网页中使用。";
+  hintElement.textContent = getMessage("popupUnsupportedRegularWebpage");
   enableButton.hidden = true;
   disableButton.hidden = true;
 }
 
 function renderStatus() {
   const status = currentStatus;
-  hostElement.textContent = getDisplayHost(currentTab?.url) || "当前站点";
+  hostElement.textContent = getDisplayHost(currentTab?.url) || getMessage("popupCurrentSite");
 
   if (!status?.ok || !status.supported) {
-    renderUnsupportedState("当前页不支持授权");
+    renderUnsupportedState(getMessage("popupPagePermissionUnsupported"));
     return;
   }
 
   if (status.hasPermission && status.isRegistered) {
-    setStatus("success", "已启用 HEIC 预览");
-    hintElement.textContent = "再次访问会自动注入。";
+    setStatus("success", getMessage("popupEnabledStatus"));
+    hintElement.textContent = getMessage("popupEnabledHint");
     void refreshPageStats();
     startStatsPolling();
     enableButton.hidden = true;
@@ -166,8 +168,8 @@ function renderStatus() {
 
   stopStatsPolling();
   renderMetrics(null);
-  setStatus("muted", "未启用，点击下方授权");
-  hintElement.textContent = "仅授权当前站点。";
+  setStatus("muted", getMessage("popupDisabledStatus"));
+  hintElement.textContent = getMessage("popupDisabledHint");
   enableButton.hidden = false;
   disableButton.hidden = true;
 }
@@ -276,4 +278,44 @@ function normalizePreviewFormat(value) {
 
 function normalizePreviewQualityPreset(value) {
   return value === "high" || value === "medium" || value === "low" ? value : "medium";
+}
+
+function localizeDocument() {
+  document.title = getMessage("extensionName");
+  const uiLocale = chrome.i18n.getMessage("@@ui_locale");
+  document.documentElement.lang = uiLocale ? uiLocale.replace(/_/g, "-") : "en";
+
+  for (const element of document.querySelectorAll("[data-i18n]")) {
+    const messageName = element.dataset.i18n;
+    if (!messageName) {
+      continue;
+    }
+
+    element.textContent = getMessage(messageName);
+  }
+}
+
+function getMessage(messageName, substitutions) {
+  return chrome.i18n.getMessage(messageName, substitutions) || messageName;
+}
+
+async function sendRuntimeMessage(message) {
+  const response = await chrome.runtime.sendMessage(message);
+  if (response?.ok === false) {
+    throw createRuntimeError(
+      response.error || getMessage("errorUnsupportedMessage"),
+      response.errorCode
+    );
+  }
+
+  return response;
+}
+
+function createRuntimeError(message, code) {
+  const error = new Error(message);
+  if (code) {
+    error.code = code;
+  }
+
+  return error;
 }

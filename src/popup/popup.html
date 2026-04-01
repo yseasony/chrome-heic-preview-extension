@@ -8,65 +8,65 @@
   </head>
   <body>
     <main class="popup">
-      <p class="eyebrow">HEIC Live Preview</p>
-      <h1 class="title">站点状态</h1>
-      <p id="host" class="host">正在读取标签页…</p>
-      <p id="status" class="status" data-tone="muted">请稍候</p>
+      <p class="eyebrow" data-i18n="extensionName">HEIC Live Preview</p>
+      <h1 class="title" data-i18n="popupTitle">站点状态</h1>
+      <p id="host" class="host" data-i18n="popupHostLoading">正在读取标签页…</p>
+      <p id="status" class="status" data-tone="muted" data-i18n="popupStatusPleaseWait">请稍候</p>
       <section id="metrics" class="metrics" hidden>
         <article class="metric">
-          <span class="metric-label">候选</span>
+          <span class="metric-label" data-i18n="popupMetricCandidates">候选</span>
           <strong id="metricCandidates" class="metric-value">0</strong>
         </article>
         <article class="metric">
-          <span class="metric-label">解码中</span>
+          <span class="metric-label" data-i18n="popupMetricDecoding">解码中</span>
           <strong id="metricDecoding" class="metric-value">0</strong>
         </article>
         <article class="metric">
-          <span class="metric-label">已替换</span>
+          <span class="metric-label" data-i18n="popupMetricDecoded">已替换</span>
           <strong id="metricDecoded" class="metric-value">0</strong>
         </article>
         <article class="metric">
-          <span class="metric-label">异常</span>
+          <span class="metric-label" data-i18n="popupMetricErrors">异常</span>
           <strong id="metricErrors" class="metric-value">0</strong>
         </article>
       </section>
       <div class="actions">
-        <button id="enableButton" class="button button-primary" type="button" hidden>
+        <button id="enableButton" class="button button-primary" type="button" hidden data-i18n="popupEnableSitePreview">
           启用站点预览
         </button>
-        <button id="disableButton" class="button button-secondary" type="button" hidden>
+        <button id="disableButton" class="button button-secondary" type="button" hidden data-i18n="popupDisableSitePreview">
           停用站点预览
         </button>
       </div>
       <section class="settings">
         <div class="settings-header">
-          <h2 class="settings-title">转换设置</h2>
-          <p class="settings-copy">修改后刷新页面生效。</p>
+          <h2 class="settings-title" data-i18n="popupSettingsTitle">转换设置</h2>
+          <p class="settings-copy" data-i18n="popupSettingsCopy">修改后刷新页面生效。</p>
         </div>
         <div class="settings-grid">
           <label class="field">
-            <span class="field-label">输出格式</span>
+            <span class="field-label" data-i18n="popupOutputFormat">输出格式</span>
             <select id="formatSelect" class="field-control">
-              <option value="jpeg">JPEG</option>
-              <option value="webp">WebP</option>
-              <option value="png">PNG</option>
+              <option value="jpeg" data-i18n="popupFormatJpeg">JPEG</option>
+              <option value="webp" data-i18n="popupFormatWebp">WebP</option>
+              <option value="png" data-i18n="popupFormatPng">PNG</option>
             </select>
           </label>
           <label class="field">
-            <span class="field-label">缩略图质量</span>
+            <span class="field-label" data-i18n="popupPreviewQuality">缩略图质量</span>
             <select id="qualitySelect" class="field-control">
-              <option value="high">高</option>
-              <option value="medium">中</option>
-              <option value="low">低</option>
+              <option value="high" data-i18n="popupQualityHigh">高</option>
+              <option value="medium" data-i18n="popupQualityMedium">中</option>
+              <option value="low" data-i18n="popupQualityLow">低</option>
             </select>
           </label>
         </div>
       </section>
       <label class="toggle">
         <input id="debugToggle" type="checkbox">
-        <span>开发调试日志</span>
+        <span data-i18n="popupDebugLogs">开发调试日志</span>
       </label>
-      <p id="hint" class="hint">
+      <p id="hint" class="hint" data-i18n="popupInitialHint">
         首次在站点上启用后，后续访问会自动注入预览逻辑。
       </p>
     </main>

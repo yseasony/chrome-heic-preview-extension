@@ -415,7 +415,7 @@
       intersectionObserver.unobserve(image);
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
-      if (message.startsWith("Unsupported content type:")) {
+      if (isNotHeicError(error)) {
         urlDecisions.set(sourceUrl, "not-heic");
         setImageState(image, "skipped");
         intersectionObserver.unobserve(image);
@@ -525,8 +525,7 @@
 
     const previewPromise = getCachedOrDecodedPreview(sourceUrl, requestOptions)
       .catch((error) => {
-        const message = error instanceof Error ? error.message : String(error);
-        if (message.startsWith("Unsupported content type:")) {
+        if (isNotHeicError(error)) {
           urlDecisions.set(sourceUrl, "not-heic");
         }
 
@@ -546,7 +545,10 @@
     });
 
     if (!response?.ok || typeof response?.payload?.dataUrl !== "string") {
-      throw new Error(response?.error || "Failed to decode HEIC image");
+      throw createRuntimeError(
+        response?.error || getMessage("errorFailedToDecodeHeicImage"),
+        response?.errorCode
+      );
     }
 
     urlDecisions.set(sourceUrl, "heic");
@@ -597,6 +599,23 @@
     return {
       maxEdge: bucketPreviewSize(options?.maxEdge),
     };
+  }
+
+  function isNotHeicError(error) {
+    return error instanceof Error && error.code === "UNSUPPORTED_CONTENT_TYPE";
+  }
+
+  function createRuntimeError(message, code) {
+    const error = new Error(message);
+    if (code) {
+      error.code = code;
+    }
+
+    return error;
+  }
+
+  function getMessage(messageName, substitutions) {
+    return chrome.i18n.getMessage(messageName, substitutions) || messageName;
   }
 
   function swapImageSource(image, originalUrl, blobUrl) {

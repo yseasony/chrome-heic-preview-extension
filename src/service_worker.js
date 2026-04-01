@@ -70,6 +70,7 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
       sendResponse({
         ok: false,
         error: error instanceof Error ? error.message : String(error),
+        errorCode: error instanceof Error && error.code ? error.code : null,
       });
     });
 
@@ -206,10 +207,7 @@ async function handleRuntimeMessage(message) {
     return getSiteStatus(message.url);
   }
 
-  return {
-    ok: false,
-    error: "Unsupported message",
-  };
+  throw createLocalizedError("UNSUPPORTED_MESSAGE", "errorUnsupportedMessage");
 }
 
 async function fetchRemoteImage(url) {
@@ -221,14 +219,18 @@ async function fetchRemoteImage(url) {
   });
 
   if (!response.ok) {
-    throw new Error(`Image request failed with status ${response.status}`);
+    throw createLocalizedError("IMAGE_REQUEST_FAILED", "errorImageRequestFailed", [
+      String(response.status),
+    ]);
   }
 
   const contentType = (response.headers.get("content-type") || "").toLowerCase();
   const isHeic = /image\/hei[cf]/.test(contentType) || /\.(heic|heif)(?:$|[?#])/i.test(url);
 
   if (!isHeic) {
-    throw new Error(`Unsupported content type: ${contentType || "unknown"}`);
+    throw createLocalizedError("UNSUPPORTED_CONTENT_TYPE", "errorUnsupportedContentType", [
+      contentType || "unknown",
+    ]);
   }
 
   const arrayBuffer = await response.arrayBuffer();
@@ -248,7 +250,7 @@ async function decodeHeic(arrayBuffer, settings, previewRequest) {
   const images = decoder.decode(new Uint8Array(arrayBuffer));
 
   if (!Array.isArray(images) || images.length === 0) {
-    throw new Error("No HEIC images found in file");
+    throw createLocalizedError("NO_HEIC_IMAGES_FOUND", "errorNoHeicImagesFound");
   }
 
   const image = images[0];
@@ -266,7 +268,7 @@ async function decodeHeic(arrayBuffer, settings, previewRequest) {
   await new Promise((resolve, reject) => {
     image.display(imageData, (displayData) => {
       if (!displayData) {
-        reject(new Error("HEIC pixel decode failed"));
+        reject(createLocalizedError("HEIC_PIXEL_DECODE_FAILED", "errorHeicPixelDecodeFailed"));
         return;
       }
 
@@ -281,7 +283,7 @@ async function decodeHeic(arrayBuffer, settings, previewRequest) {
   });
 
   if (typeof OffscreenCanvas !== "function") {
-    throw new Error("OffscreenCanvas is unavailable in service worker");
+    throw createLocalizedError("OFFSCREEN_CANVAS_UNAVAILABLE", "errorOffscreenCanvasUnavailable");
   }
 
   const transcodeOptions = getTranscodeOptions(settings);
@@ -289,7 +291,7 @@ async function decodeHeic(arrayBuffer, settings, previewRequest) {
   const canvas = new OffscreenCanvas(targetSize.width, targetSize.height);
   const context = canvas.getContext("2d");
   if (!context) {
-    throw new Error("Canvas 2D context is unavailable in service worker");
+    throw createLocalizedError("CANVAS_CONTEXT_UNAVAILABLE", "errorCanvasContextUnavailable");
   }
 
   context.imageSmoothingEnabled = true;
@@ -307,7 +309,10 @@ async function decodeHeic(arrayBuffer, settings, previewRequest) {
     const sourceCanvas = new OffscreenCanvas(width, height);
     const sourceContext = sourceCanvas.getContext("2d");
     if (!sourceContext) {
-      throw new Error("Canvas 2D context is unavailable for resize pipeline");
+      throw createLocalizedError(
+        "CANVAS_RESIZE_CONTEXT_UNAVAILABLE",
+        "errorCanvasResizeContextUnavailable"
+      );
     }
 
     sourceContext.putImageData(imageData, 0, 0);
@@ -338,17 +343,23 @@ function arrayBufferToDataUrl(arrayBuffer, contentType) {
 
 async function enablePreviewForTab(tab) {
   if (!tab.id || !tab.url) {
-    throw new Error("The current tab is missing an address");
+    throw createLocalizedError("CURRENT_TAB_MISSING_ADDRESS", "errorCurrentTabMissingAddress");
   }
 
   const originPattern = getOriginPattern(tab.url);
   if (!originPattern) {
-    throw new Error("HEIC preview only supports http and https pages");
+    throw createLocalizedError(
+      "ONLY_HTTP_HTTPS_PAGES_SUPPORTED",
+      "errorOnlyHttpHttpsPagesSupported"
+    );
   }
 
   const hasAccess = await chrome.permissions.contains({ origins: [originPattern] });
   if (!hasAccess) {
-    throw new Error("The site permission must be requested from the popup first");
+    throw createLocalizedError(
+      "PERMISSION_MUST_BE_REQUESTED_FROM_POPUP",
+      "errorPermissionMustBeRequestedFromPopup"
+    );
   }
 
   await registerOrigin(originPattern);
@@ -358,7 +369,10 @@ async function enablePreviewForTab(tab) {
 async function disablePreviewForSite(url, tabId) {
   const originPattern = getOriginPattern(url);
   if (!originPattern) {
-    throw new Error("HEIC preview only supports http and https pages");
+    throw createLocalizedError(
+      "ONLY_HTTP_HTTPS_PAGES_SUPPORTED",
+      "errorOnlyHttpHttpsPagesSupported"
+    );
   }
 
   await chrome.permissions.remove({ origins: [originPattern] });
@@ -678,7 +692,10 @@ function getTargetRenderSize(width, height, previewRequest) {
   const requestedMaxEdge = normalizePreviewRequest(previewRequest).maxEdge;
   const sourceMaxEdge = Math.max(width, height);
   if (!Number.isFinite(sourceMaxEdge) || sourceMaxEdge <= 0) {
-    throw new Error("Decoded HEIC dimensions are invalid");
+    throw createLocalizedError(
+      "DECODED_HEIC_DIMENSIONS_INVALID",
+      "errorDecodedHeicDimensionsInvalid"
+    );
   }
 
   if (requestedMaxEdge >= sourceMaxEdge) {
@@ -707,7 +724,7 @@ async function ensureDecoderModule() {
     (typeof libheif !== "undefined" ? libheif : null);
 
   if (!moduleFactory) {
-    throw new Error("libheif bundle not loaded in service worker");
+    throw createLocalizedError("LIBHEIF_BUNDLE_NOT_LOADED", "errorLibheifBundleNotLoaded");
   }
 
   if (typeof moduleFactory === "function") {
@@ -719,7 +736,7 @@ async function ensureDecoderModule() {
   }
 
   if (!moduleFactory.HeifDecoder) {
-    throw new Error("libheif module initialized without HeifDecoder");
+    throw createLocalizedError("LIBHEIF_DECODER_MISSING", "errorLibheifDecoderMissing");
   }
 
   globalThis.libheifModule = moduleFactory;
@@ -747,5 +764,15 @@ function normalizeArrayBuffer(value) {
     return value.buffer.slice(value.byteOffset, value.byteOffset + value.byteLength);
   }
 
-  throw new Error("Expected ArrayBuffer payload");
+  throw createLocalizedError("EXPECTED_ARRAY_BUFFER_PAYLOAD", "errorExpectedArrayBufferPayload");
+}
+
+function createLocalizedError(code, messageName, substitutions) {
+  const error = new Error(getMessage(messageName, substitutions));
+  error.code = code;
+  return error;
+}
+
+function getMessage(messageName, substitutions) {
+  return chrome.i18n.getMessage(messageName, substitutions) || messageName;
 }
